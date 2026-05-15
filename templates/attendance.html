@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><strong>Attendance Percentage:</strong> {{ percentage }}%</p>
+
+<style>
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .title {
+        background: #1f3c88; /* dark blue */
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+    }
+
+    form input, form select {
+        padding: 10px;
+        margin: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    form button {
+        background: #3498db;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    form button:hover {
+        background: #21618c;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #1f3c88; /* dark blue header */
+        color: white;
+        padding: 10px;
+    }
+
+    td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .present {
+        color: green;
+        font-weight: bold;
+    }
+
+    .absent {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+
+<div class="card">
+    <div class="title">➕ Add Attendance</div>
+
+    <form method="POST" action="/add_attendance">
+        <input type="number" name="student_id" placeholder="Student ID" required>
+        <input type="text" name="date" placeholder="YYYY-MM-DD" required>
+
+        <select name="status">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Add</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="title">📊 Attendance Report</div>
+
+    <table>
+        <tr>
+            <th>Student ID</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for a in data %}
+        <tr>
+            <td>{{ a.student_id }}</td>
+            <td>{{ a.date }}</td>
+
+            <td>
+                {% if a.status == 'Present' %}
+                    <span class="present">Present</span>
+                {% else %}
+                    <span class="absent">Absent</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+{% endblock %}

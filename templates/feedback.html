@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="title">💬 Add Feedback</div>
+
+    <form method="POST" action="/add_feedback" class="form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="message" placeholder="Your Feedback" required>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="title">📋 Feedback List</div>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Action</th>
+        </tr>
+
+        {% for f in data %}
+        <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.email }}</td>
+            <td>{{ f.message }}</td>
+            <td>
+                <a href="/delete_feedback/{{ f.id }}" class="delete-btn"
+                   onclick="return confirm('Delete this feedback?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

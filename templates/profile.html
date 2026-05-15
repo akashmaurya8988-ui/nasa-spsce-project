@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="title">Add Student</div>
+
+    <form method="POST" action="/add_student" class="form" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address">
+    <input type="text" name="course" placeholder="Course">
+
+    <input type="file" name="image" required>
+
+    <button type="submit">Add Student</button>
+</form>
+</div>
+
+<div class="card">
+    <div class="title">👨‍🎓 Student List</div>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.course }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

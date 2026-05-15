@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="title">📢 Add Notice</div>
+
+    <form method="POST" action="/add_notice" class="form">
+        <input type="text" name="message" placeholder="Enter Notice" required>
+        <button type="submit">Add Notice</button>
+    </form>
+</div>
+
+<div class="card">
+    <div class="title">📋 Notice Board</div>
+
+    <div class="notice-list">
+        {% for n in data %}
+            <div class="notice-item">
+                {{ n.message }}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
